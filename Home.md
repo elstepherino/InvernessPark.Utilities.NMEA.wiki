@@ -4,10 +4,22 @@ This is another NMEA-0183 parser.  You feed bytes into the parser and when a com
 
 # Quick Example
 
-1. Simplest scenario: using the `DefaultNmeaHandler` class
+This is the simplest scenario: using the `DefaultNmeaHandler` class.  `DefaultNmeaHandler` implements the contract `INmeaHandler`, which defines support for the following NMEA-0183 data types:
+* GGA : _Global Positioning System Fix Data_
+* GSA : _Satellite status_
+* GSV : _Satellites in view_
+* GST : _GPS Pseudorange Noise Statistics_
+* HDT : _NMEA heading log_
+* RMC : _Recommended Minimum data for gps_
+* VTG : _Track made good and ground speed_
+
+`DefaultNmeaHandler` implements the contract by invoking the event handler `LogNmeaMessage` each time a supported NMEA sentence is successfully parsed.
     
 >     // ... Create an object to handle parsed NMEA messages
 >     DefaultNmeaHandler nmeaHandler = new DefaultNmeaHandler() ;
+>     nmeaHandler.LogNmeaMessage += str => {
+>         Console.WriteLine("Received: {0}", str ) ;
+>     };
 >     
 >     // ... Create the NMEA receiver
 >     DefaultNmeaHandler nmeaReceiver = new DefaultNmeaHandler( nmeaHandler ) ;
@@ -41,4 +53,3 @@ This is another NMEA-0183 parser.  You feed bytes into the parser and when a com
 >     }
 
 The above code will invoke the appropriate callbacks each time a NMEA sentence is received.
-
