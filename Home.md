@@ -6,37 +6,39 @@ This is another NMEA-0183 parser.  You feed bytes into the parser and when a com
 
 1. Simplest scenario: using the `DefaultNmeaHandler` class
     
->    // ... Create an object to handler parsed NMEA messages
->    DefaultNmeaHandler nmeaHandler = new DefaultNmeaHandler() ;
+>     // ... Create an object to handle parsed NMEA messages
+>     DefaultNmeaHandler nmeaHandler = new DefaultNmeaHandler() ;
 >     
->    // ... Create the NMEA receiver
->    DefaultNmeaHandler nmeaReceiver = new DefaultNmeaHandler( nmeaHandler ) ;
+>     // ... Create the NMEA receiver
+>     DefaultNmeaHandler nmeaReceiver = new DefaultNmeaHandler( nmeaHandler ) ;
 >     
->    // ... Attach handler for NMEA messages that fail NMEA checksum verification
->    nmeaReceiver.NmeaMessageFailedChecksum += (bytes, index, count, expected, actual) => {
->        Console.Error.WriteLine("Failed Checksum: {0}; expected {1} but got {2}",
->            Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()),
->            expected, actual );
->    };
+>     // ... Attach handler for NMEA messages that fail NMEA checksum verification
+>     nmeaReceiver.NmeaMessageFailedChecksum += (bytes, index, count, expected, actual) => {
+>         Console.Error.WriteLine("Failed Checksum: {0}; expected {1} but got {2}",
+>             Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()),
+>             expected, actual );
+>     };
 >    
->    // ... Attach handler for NMEA messages that contain invalid syntax
->    nmeaReceiver.NmeaMessageDropped += (bytes, index, count, reason) => {
->        Console.WriteLine("Bad Syntax: {0}; reason: {1}",
->            Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()),
->            reason );
->    };
+>     // ... Attach handler for NMEA messages that contain invalid syntax
+>     nmeaReceiver.NmeaMessageDropped += (bytes, index, count, reason) => {
+>         Console.WriteLine("Bad Syntax: {0}; reason: {1}",
+>             Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()),
+>             reason );
+>     };
 >    
->    // ... Attach handler for NMEA messages that are ignored (unsupported)
->    nmeaReceiver.NmeaMessageIgnored += (bytes, index, count) => {
->        Console.WriteLine("Ignored: {0}", Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()));
->    };
+>     // ... Attach handler for NMEA messages that are ignored (unsupported)
+>     nmeaReceiver.NmeaMessageIgnored += (bytes, index, count) => {
+>         Console.WriteLine("Ignored: {0}", Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()));
+>     };
 >    
->    // ... Your byte receiving logic...
->    bool keepReceiving = true ;
->    while ( keepReceiving ) {
->        byte [] bytesReceived = /* receive some bytes ... */ 
+>     // ... Your byte receiving logic...
+>     bool keepReceiving = true ;
+>     while ( keepReceiving ) {
+>         byte [] bytesReceived = /* receive some bytes from socket, file, whatever... */ 
 >    
->        // ... Feed the bytes into the NMEA receiver
->        nmeaReceiver.Receive( bytesReceived ) ;
->    }
-    
+>         // ... Feed the bytes into the NMEA receiver
+>         nmeaReceiver.Receive( bytesReceived ) ;
+>     }
+
+The above code will invoke the appropriate callbacks each time a NMEA sentence is received.
+
