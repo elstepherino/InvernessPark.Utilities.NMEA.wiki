@@ -19,6 +19,8 @@ This is the simplest scenario: using the `DefaultNmeaHandler` class.  `DefaultNm
     
 >     using Invernesspark.Utilities.NMEA;
 >     
+>     ...
+>     
 >     // ... Create an object to handle parsed NMEA messages
 >     DefaultNmeaHandler nmeaHandler = new DefaultNmeaHandler() ;
 >     nmeaHandler.LogNmeaMessage += str => {
