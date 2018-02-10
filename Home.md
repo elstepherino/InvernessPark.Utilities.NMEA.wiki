@@ -1,4 +1,4 @@
-# Welcome to the InvernessPark.Utilities.NMEA wiki!
+# Welcome!
 
 This is another NMEA-0183 parser.  You feed bytes into the parser and when a complete NMEA sentence is successfully read, application-level handlers are invoked.
 
