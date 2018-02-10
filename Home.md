@@ -1,0 +1,34 @@
+# Welcome to the NMEA.net wiki!
+
+This is another NMEA-0183 parser.  You feed bytes into the parser and when a complete NMEA sentence is successfully read, application-level handlers are invoked.
+
+# Quick Example
+
+1. Simplest scenario: using the `DefaultNmeaHandler` class
+
+    // ... Create an object to handler parsed NMEA messages
+    DefaultNmeaHandler nmeaHandler = new DefaultNmeaHandler() ;
+    
+    // ... Create the NMEA receiver
+    DefaultNmeaHandler nmeaReceiver = new DefaultNmeaHandler( nmeaHandler ) ;
+    
+    // ... Attach handler for NMEA messages that fail NMEA checksum verification
+    nmeaReceiver.NmeaMessageFailedChecksum += (bytes, index, count, expected, actual) => {
+        Console.Error.WriteLine("Failed Checksum: {0}; expected {1} but got {2}",
+            Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()),
+            expected, actual );
+    };
+    
+    // ... Attach handler for NMEA messages that contain invalid syntax
+    nmeaReceiver.NmeaMessageDropped += (bytes, index, count, reason) => {
+        Console.WriteLine("Bad Syntax: {0}; reason: {1}",
+            Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()),
+            reason );
+    };
+    
+    // ... Attach handler for NMEA messages that are ignored (unsupported)
+    nmeaReceiver.NmeaMessageIgnored += (bytes, index, count) => {
+        Console.WriteLine("Ignored: {0}", Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()));
+    };
+    
+    
