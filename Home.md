@@ -40,7 +40,8 @@ This is the simplest scenario: using the `DefaultNmeaHandler` class.  `DefaultNm
 >    
 >     // ... Attach handler for NMEA messages that are ignored (unsupported)
 >     nmeaReceiver.NmeaMessageIgnored += (bytes, index, count) => {
->         Console.WriteLine("Ignored: {0}", Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()));
+>         Console.WriteLine("Ignored: {0}", 
+>             Encoding.ASCII.GetString(bytes.Skip(index).Take(count).ToArray()));
 >     };
 >    
 >     // ... Your byte receiving logic...
