@@ -60,3 +60,6 @@ This is the simplest scenario: using the `DefaultNmeaHandler` class.  `DefaultNm
 >     }
 
 The above code will invoke the appropriate callbacks each time a NMEA sentence is received.
+
+# Class Diagram
+
